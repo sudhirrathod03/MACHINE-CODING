@@ -7,7 +7,7 @@ export default function Todo() {
   function addTask() {
     const newTodo = {
       name: task,
-      id: Date.now,
+      id: Date.now(),
       isDone: false,
     };
     setTodos((todos) => [...todos, newTodo]);
@@ -16,8 +16,10 @@ export default function Todo() {
 
   function deleteTask(idx){
     setTodos((todos)=> {
-        todos.filter((todo)=> todo.id !== idx)
+          return todos.filter((todo)=> todo.id !== idx)
     })
+    console.log(todos);
+    
   }
   return (
     <>
@@ -32,7 +34,7 @@ export default function Todo() {
       <button onClick={addTask}>Add</button>
 
       <ul>
-        {todos.map((todo) => (
+        {todos?.map((todo) => (
           <li key={todo.id}>
             {" "}
             {todo.name}{" "}
