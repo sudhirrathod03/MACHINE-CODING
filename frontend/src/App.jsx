@@ -17,10 +17,11 @@ import ProgressBar from "./components/progressbar/ProgressBar";
 import FileExplorer from "./components/fileExplorer/FileExplorer";
 import data from "./service/fileData.json";
 import Tab from "./components/tab/Tab";
+import Todo from "./components/todo/Todo";
 function App() {
   return (
     <>
-      <Tab/>
+      <Todo/>
     </>
   );
 }
