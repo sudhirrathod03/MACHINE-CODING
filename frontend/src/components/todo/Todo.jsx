@@ -11,9 +11,14 @@ export default function Todo() {
       isDone: false,
     };
     setTodos((todos) => [...todos, newTodo]);
-    setTask("")
+    setTask("");
   }
 
+  function deleteTask(idx){
+    setTodos((todos)=> {
+        todos.filter((todo)=> todo.id !== idx)
+    })
+  }
   return (
     <>
       <h2>Todo</h2>
@@ -28,7 +33,11 @@ export default function Todo() {
 
       <ul>
         {todos.map((todo) => (
-          <li key={todo.id}> {todo.name} </li>
+          <li key={todo.id}>
+            {" "}
+            {todo.name}{" "}
+            <button onClick={() => deleteTask(todo.id)}>Delete</button>{" "}
+          </li>
         ))}
       </ul>
     </>
