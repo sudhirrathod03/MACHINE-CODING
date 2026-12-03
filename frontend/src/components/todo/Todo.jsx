@@ -14,13 +14,21 @@ export default function Todo() {
     setTask("");
   }
 
-  function deleteTask(idx){
-    setTodos((todos)=> {
-          return todos.filter((todo)=> todo.id !== idx)
-    })
+  function deleteTask(idx) {
+    setTodos((todos) => {
+      return todos.filter((todo) => todo.id !== idx);
+    });
     console.log(todos);
-    
   }
+
+  function markAsDone(idx) {
+    setTodos((todos) =>
+      todos.map((todo) =>
+        todo.id === idx ? { ...todo, isDone: !todo.isDone } : todo,
+      ),
+    );
+  }
+
   return (
     <>
       <h2>Todo</h2>
