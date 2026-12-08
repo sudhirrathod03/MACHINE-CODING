@@ -18,10 +18,11 @@ import FileExplorer from "./components/fileExplorer/FileExplorer";
 import data from "./service/fileData.json";
 import Tab from "./components/tab/Tab";
 import Todo from "./components/todo/Todo";
+import Tooltip from "./components/tooltip/Tooltip";
 function App() {
   return (
     <>
-      <Todo/>
+      <Tooltip/>
     </>
   );
 }

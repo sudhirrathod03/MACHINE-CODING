@@ -1,0 +1,35 @@
+.tooltipContainer{
+    margin: auto;
+    height: 80vh;
+    width: 70%;
+    border: 1px solid black;
+    display: flex;
+    justify-content: space-evenly;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 15px 0;
+
+}
+
+.tooltip{
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-around;
+    border: 1px  solid black;
+    height: 70px;
+    width: 200px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.tip{
+    position: absolute;
+    top:-20px;
+    left: 50px;
+    font-size: 10px;
+    background-color: black;
+    color: white;
+    border-radius: 10px;
+    padding: 5px;
+
+}
