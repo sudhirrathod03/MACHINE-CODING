@@ -23,7 +23,7 @@ function Tooltip() {
             <span
               style={{ height: "20px", cursor:"pointer" }}
               onMouseEnter={() => hey(tooltip.id)}
-          
+                  onMouseLeave={() => setTooltip(null)}
             >
               {" "}
               ⓘ{" "}
