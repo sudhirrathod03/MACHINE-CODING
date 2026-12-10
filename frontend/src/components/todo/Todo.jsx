@@ -1,32 +1,64 @@
+
 import style from "./todo.module.css";
 import { useState } from "react";
+
 export default function Todo() {
   const [todos, setTodos] = useState([]);
   const [task, setTask] = useState("");
+  const [editingId, setEditingId] = useState(null);
 
   function addTask() {
-    const newTodo = {
-      name: task,
-      id: Date.now(),
-      isDone: false,
-    };
-    setTodos((todos) => [...todos, newTodo]);
+    if (!task.trim()) return;
+
+    if (editingId !== null) {
+      // Update existing todo
+      setTodos((prev) =>
+        prev.map((todo) =>
+          todo.id === editingId
+            ? { ...todo, name: task }
+            : todo
+        )
+      );
+
+      setEditingId(null);
+    } else {
+      // Add new todo
+      const newTodo = {
+        name: task,
+        id: Date.now(),
+        isDone: false,
+      };
+
+      setTodos((prev) => [...prev, newTodo]);
+    }
+
     setTask("");
   }
 
-  function deleteTask(idx) {
-    setTodos((todos) => {
-      return todos.filter((todo) => todo.id !== idx);
-    });
-    console.log(todos);
+  function deleteTask(id) {
+    setTodos((prev) =>
+      prev.filter((todo) => todo.id !== id)
+    );
+
+    if (editingId === id) {
+      setEditingId(null);
+      setTask("");
+    }
   }
 
-  function markAsDone(idx) {
-    setTodos((todos) =>
-      todos.map((todo) =>
-        todo.id === idx ? { ...todo, isDone: !todo.isDone } : todo,
-      ),
+  function markAsDone(id) {
+    setTodos((prev) =>
+      prev.map((todo) =>
+        todo.id === id
+          ? { ...todo, isDone: !todo.isDone }
+          : todo
+      )
     );
+  }
+
+  function editTask(todo) {
+    setTask(todo.name);
+    setEditingId(todo.id);
   }
 
   return (
@@ -39,14 +71,35 @@ export default function Todo() {
         value={task}
         onChange={(e) => setTask(e.target.value)}
       />
-      <button onClick={addTask}>Add</button>
+
+      <button onClick={addTask}>
+        {editingId !== null ? "Update" : "Add"}
+      </button>
 
       <ul>
-        {todos?.map((todo) => (
+        {todos.map((todo) => (
           <li key={todo.id}>
-            {" "}
-            {todo.name}{" "}
-            <button onClick={() => deleteTask(todo.id)}>Delete</button>{" "}
+            <span
+              style={{
+                textDecoration: todo.isDone
+                  ? "line-through"
+                  : "none",
+              }}
+            >
+              {todo.name}
+            </span>
+
+            <button onClick={() => editTask(todo)}>
+              Edit
+            </button>
+
+            <button onClick={() => deleteTask(todo.id)}>
+              Delete
+            </button>
+
+            <button onClick={() => markAsDone(todo.id)}>
+              {todo.isDone ? "Undo" : "Done"}
+            </button>
           </li>
         ))}
       </ul>
